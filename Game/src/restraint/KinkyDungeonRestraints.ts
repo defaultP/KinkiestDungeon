@@ -1182,22 +1182,24 @@ function KDRemoveRestraintsWithShrine(shrine: string, maxCount?: number, recursi
 /**
  * @param item
  */
-function KDRemoveThisItem(item: item, Keep?: boolean, NoEvent?: boolean, Shrine?: boolean, Remover?: entity, ForceRemove: boolean = false): void {
+function KDRemoveThisItem(item: item, Keep?: boolean, NoEvent?: boolean, Shrine?: boolean, Remover?: entity, ForceRemove: boolean = false): boolean {
 	let r = KinkyDungeonGetRestraintItem(KDRestraint(item).Group);
-	if (r == item) {
-		KinkyDungeonRemoveRestraint(KDRestraint(item).Group, Keep, false, NoEvent, Shrine, false, Remover, true);
+	if (!r) return false;
+	let match = (cur: item) => cur == item || (!!item.data && cur.name == item.name && cur.data === item.data);
+	if (match(r)) {
+		return KinkyDungeonRemoveRestraint(KDRestraint(item).Group, Keep, false, NoEvent, Shrine, false, Remover, true).length > 0;
 	} else {
 		let host = r;
 		r = r.dynamicLink;
 		while (r) {
-			if (r == item) {
-				KinkyDungeonRemoveDynamicRestraint(host, Keep, NoEvent, Remover, true);
+			if (match(r)) {
+				return KinkyDungeonRemoveDynamicRestraint(host, Keep, NoEvent, Remover, true).length > 0;
 			}
 			host = r;
 			r = r.dynamicLink;
 		}
-
 	}
+	return false;
 }
 
 /**

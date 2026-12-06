@@ -1007,8 +1007,7 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 					alreadyDone += (KinkyDungeonShatterDamageTypes.includes(KDDamageEquivalencies[data.type] || data.type) ? e.mult : (e.mult * 0.1)) * data.dmg;
 					KDItemDataSet(item, "shatter", alreadyDone);
 					KinkyDungeonSendTextMessage(4, TextGet("KDShatterProgress").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
-				} else {
-					KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true);
+				} else if (KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true)) {
 					KinkyDungeonSendTextMessage(4, TextGet("KDShatter").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
 				}
 			}
@@ -1020,12 +1019,11 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 					alreadyDone += e.mult * data.dmg;
 					KDItemDataSet(item, "iceMelt", alreadyDone);
 					KinkyDungeonSendTextMessage(4, TextGet("KDIceMeltProgress").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
-				} else {
+				} else if (KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true)) {
 					KDCreateEffectTile(KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y, {
 						name: "Water",
 						duration: 12,
 					}, 8);
-					KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true);
 					KinkyDungeonSendTextMessage(4, TextGet("KDIceMelt").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
 				}
 			} else if (KinkyDungeonFreezeDamageTypes.includes(KDDamageEquivalencies[data.type] || data.type) && data.dmg > 0) {
@@ -1044,8 +1042,7 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 					alreadyDone += e.mult * data.dmg;
 					KDItemDataSet(item, "moduleDamage", alreadyDone);
 					KinkyDungeonSendTextMessage(4, TextGet("KDDamageModuleProgress").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
-				} else {
-					KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true);
+				} else if (KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true)) {
 					KinkyDungeonSendTextMessage(4, TextGet("KDDamageModule").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
 				}
 			}
@@ -1057,12 +1054,11 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 					alreadyDone += e.mult * (data.dmg - (e.subMult || 0));
 					KDItemDataSet(item, "tetherDamage", alreadyDone);
 					KinkyDungeonSendTextMessage(4, TextGet("KDDamageTetherProgress").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
-				} else {
+				} else if (KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true)) {
 					KDCreateEffectTile(KDPlayer().x, KDPlayer().y, {
 						name: "Sparks",
 						duration: 2,
 					}, 2);
-					KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true);
 					KinkyDungeonSendTextMessage(4, TextGet("KDDamageTether").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
 				}
 			}
@@ -1076,8 +1072,7 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 					KDItemDataSet(item, "popDamage", alreadyDone);
 					KinkyDungeonMakeNoise(12, KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y, false, undefined, true);
 					KinkyDungeonSendTextMessage(4, TextGet("KDDamageBubbleProgress").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
-				} else {
-					KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true);
+				} else if (KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true)) {
 					KinkyDungeonSendTextMessage(4, TextGet("KDDamageBubble").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
 				}
 			}
@@ -1661,8 +1656,7 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 			if (alreadyDone < e.count) {
 				alreadyDone += e.power;
 				KDItemDataSet(item, "wardenMelt", alreadyDone);
-			} else {
-				KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true);
+			} else if (KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true)) {
 				KinkyDungeonSendTextMessage(4, TextGet("KDWardenMelt").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
 			}
 		},
@@ -1671,12 +1665,11 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 			if (alreadyDone < e.count) {
 				alreadyDone += e.power;
 				KDItemDataSet(item, "iceMelt", alreadyDone);
-			} else {
+			} else if (KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true)) {
 				KDCreateEffectTile(KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y, {
 					name: "Water",
 					duration: 12,
 				}, 8);
-				KDRemoveThisItem(item, undefined, undefined, undefined, undefined, true);
 				KinkyDungeonSendTextMessage(4, TextGet("KDIceMelt").replace("RestraintName", TextGet("Restraint" + item.name)), KDBaseMint, 2);
 			}
 		},
